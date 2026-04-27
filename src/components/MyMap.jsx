@@ -4,13 +4,20 @@ import CountryData from "../data/countries.json";
 import "leaflet/dist/leaflet.css";
 
 const MyMap = () => {
-  const [randomColor, setRandonColor] = useState("green");
-  const [selectedCountry, setSelectedCountry] = useState(null);
+  const [randomColor, setRandomColor] = useState("green");
 
   const position = [20, 100];
-  const countryStyle = (feature) => ({
-    fillColor:
-      selectedCountry === feature.properties.name ? randomColor : "#e5e7eb",
+
+  const OnCOuntryClick = (e) => {
+    e.target.setStyle({
+      fillColor: randomColor,
+      color: "green",
+      fillOpacity: 1,
+    });
+  };
+
+  const countryStyle = () => ({
+    fillColor: "red",
     fillOpacity: 0.7,
     color: "#374151",
     weight: 2,
@@ -20,10 +27,10 @@ const MyMap = () => {
     const countryName = country.properties.name;
     layer.bindPopup(countryName);
 
+    layer.options.fillOpacity = Math.random();
+
     layer.on({
-      click: () => {
-        setSelectedCountry(countryName);
-      },
+      click: OnCOuntryClick,
     });
   };
   return (
@@ -42,7 +49,7 @@ const MyMap = () => {
       </MapContainer>
       <input
         type="color"
-        onChange={(e) => setRandonColor(e.target.value)}
+        onChange={(e) => setRandomColor(e.target.value)}
         value={randomColor}
       />
     </div>
